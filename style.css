@@ -1,0 +1,312 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap');
+
+:root{
+    --bg: #0E1512;
+    --panel: #131C17;
+    --bar: #16241D;
+    --line: #2A3B32;
+    --ink: #E9EEE9;
+    --muted: #8CA294;
+    --accent: #63D992;
+    --credit: #5FC97F;
+    --debit: #D9524A;
+    --paper: #EFE9D8;
+    --paper-ink: #1C201B;
+
+    --font-display: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', monospace;
+    --font-body: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+}
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    font-family: var(--font-body);
+    background: var(--bg);
+    color: var(--ink);
+}
+
+:focus-visible{
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+/* ---------- Header ---------- */
+.ex-tracker-header{
+    position: relative;
+    padding: 34px 32px 20px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 26px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    background-color: var(--panel);
+    color: var(--ink);
+    border-bottom: 1.5px solid var(--line);
+}
+.ex-tracker-header::before{
+    content: "Personal Ledger";
+    display: block;
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 10px;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 8px;
+}
+.accent-i{
+    color: var(--accent);
+    font-weight: 700;
+}
+
+/* ---------- Balance tape ---------- */
+.total-expense-amount{
+    position: relative;
+    width: min(88%, 340px);
+    margin: -18px auto 0;
+    padding: 22px 20px 30px;
+    background-color: var(--paper);
+    color: var(--paper-ink);
+    text-align: center;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 22px;
+    letter-spacing: 0.03em;
+    font-variant-numeric: tabular-nums;
+    text-transform: uppercase;
+    transform: rotate(-0.6deg);
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.4);
+    border-radius: 2px;
+}
+/* torn / perforated bottom edge of the tape */
+.total-expense-amount::after{
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -9px;
+    height: 10px;
+    background:
+        linear-gradient(135deg, var(--paper) 50%, transparent 50%) 0 0 / 14px 14px,
+        linear-gradient(45deg, var(--paper) 50%, transparent 50%) 0 0 / 14px 14px;
+    background-repeat: repeat-x;
+    transform: rotate(-0.6deg);
+}
+
+/* ---------- Form ---------- */
+.ex-tracker-form-area{
+    padding: 56px 24px 44px;
+    text-align: center;
+    background-color: var(--panel);
+    border-bottom: 1.5px dashed var(--line);
+}
+.form-eyebrow{
+    font-family: var(--font-display);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 22px;
+}
+
+form{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+    max-width: 640px;
+    margin: 0 auto;
+}
+
+input[type=text], #expense-type{
+    flex: 1 1 200px;
+    height: 42px;
+    padding: 8px 4px;
+    background: transparent;
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 14px;
+    border: none;
+    border-bottom: 1.5px solid var(--line);
+    border-radius: 0;
+    transition: border-color 0.2s ease;
+}
+#amount{
+    font-family: var(--font-display);
+    font-variant-numeric: tabular-nums;
+}
+input[type=text]::placeholder{
+    color: var(--muted);
+}
+input[type=text]:focus, #expense-type:focus{
+    border-bottom-color: var(--accent);
+}
+#expense-type{
+    appearance: none;
+    cursor: pointer;
+}
+#expense-type option{
+    background: var(--panel);
+    color: var(--ink);
+}
+
+.add-expense-btn{
+    flex: 0 0 auto;
+    height: 42px;
+    padding: 0 22px;
+    background-color: var(--accent);
+    color: #0E1512;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    border: none;
+    border-radius: 2px;
+    cursor: pointer;
+    transform: rotate(-1deg);
+    box-shadow: 3px 3px 0 rgba(0,0,0,0.35);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.add-expense-btn:hover{
+    transform: rotate(0deg) translateY(-1px);
+    box-shadow: 4px 4px 0 rgba(0,0,0,0.4);
+}
+.add-expense-btn:active{
+    transform: translateY(1px);
+    box-shadow: 1px 1px 0 rgba(0,0,0,0.4);
+}
+
+/* ---------- Ledger columns ---------- */
+.expense-item-container{
+    display: flex;
+    width: 100%;
+    background-color: var(--bg);
+}
+.ledger-column{
+    width: 50%;
+    padding: 22px 16px 40px;
+}
+.ledger-column--debit{
+    border-right: 1px solid var(--line);
+}
+.ledger-column-label{
+    font-family: var(--font-display);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding-bottom: 10px;
+    margin-bottom: 6px;
+    border-bottom: 1.5px solid var(--line);
+}
+
+.expense-debit-item-container:empty::after,
+.expense-credit-item-container:empty::after{
+    content: "No entries recorded yet.";
+    display: block;
+    padding: 18px 4px;
+    font-size: 12.5px;
+    color: var(--muted);
+    font-style: italic;
+}
+
+.credit-item, .debit-item{
+    padding: 10px 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    border-left: 3px solid transparent;
+}
+.credit-item:nth-of-type(even),
+.debit-item:nth-of-type(even){
+    background-color: var(--bar);
+}
+.credit-item{
+    border-left-color: var(--credit);
+}
+.debit-item{
+    border-left-color: var(--debit);
+}
+
+.exp-desc{
+    width: 52%;
+    font-size: 13.5px;
+    color: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.exp-amt{
+    width: 25%;
+    text-align: right;
+    font-family: var(--font-display);
+    font-size: 13.5px;
+    font-variant-numeric: tabular-nums;
+}
+.credit-item .exp-amt{ color: var(--credit); }
+.debit-item .exp-amt{ color: var(--debit); }
+
+.exp-actions{
+    width: 23%;
+    display: flex;
+    justify-content: flex-end;
+    gap: 6px;
+}
+.delete-expense{
+    background-color: transparent;
+    border: 1px solid var(--line);
+    color: var(--muted);
+    border-radius: 50%;
+    height: 20px;
+    width: 20px;
+    font-size: 10px;
+    line-height: 1;
+    cursor: pointer;
+    transition: border-color 0.15s ease, color 0.15s ease;
+}
+.delete-expense:hover{
+    border-color: var(--debit);
+    color: var(--debit);
+}
+.edit-expense{
+    background-color: transparent;
+    border: 1px solid var(--line);
+    color: var(--muted);
+    border-radius: 10px;
+    height: 20px;
+    padding: 0 9px;
+    font-family: var(--font-display);
+    font-size: 9px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: border-color 0.15s ease, color 0.15s ease;
+}
+.edit-expense:hover{
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 640px){
+    .expense-item-container{
+        flex-direction: column;
+    }
+    .ledger-column{
+        width: 100%;
+    }
+    .ledger-column--debit{
+        border-right: none;
+        border-bottom: 1px solid var(--line);
+    }
+    .total-expense-amount{
+        font-size: 18px;
+    }
+}

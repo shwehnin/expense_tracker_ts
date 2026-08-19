@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="style.css" type="text/css" rel="stylesheet">
+    <title>Expense — Ledger</title>
+</head>
+<body>
+    <div class="ex-tracker-header">
+        Expense<span class="accent-i">Tracker</span>
+    </div>
+
+    <div class="total-expense-amount">
+        0.00
+    </div>
+
+    <div class="ex-tracker-form-area">
+        <div class="form-eyebrow">New Entry</div>
+        <form>
+            <select id="expense-type">
+                <option value="">Select Type</option>
+                <option value="credit">Credit</option>
+                <option value="debit">Debit</option>
+            </select>
+            <input type="text" placeholder="Description" id="desc">
+            <input type="text" placeholder="Amount" id="amount">
+            <button class="add-expense-btn">Add Expense</button>
+        </form>
+    </div>
+
+    <div class="expense-item-container">
+        <div class="ledger-column ledger-column--debit">
+            <div class="ledger-column-label">Debits</div>
+            <div class="expense-debit-item-container"></div>
+        </div>
+        <div class="ledger-column ledger-column--credit">
+            <div class="ledger-column-label">Credits</div>
+            <div class="expense-credit-item-container"></div>
+        </div>
+    </div>
+
+    <script type="module" src="./dist/app.js"></script>
+</body>
+</html>

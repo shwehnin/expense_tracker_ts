@@ -1,0 +1,134 @@
+const expType = document.getElementById("expense-type");
+const expDesc = document.getElementById("desc");
+const expAmount = document.getElementById("amount");
+const expBtn = document.querySelector(".add-expense-btn");
+const debitDiv = document.querySelector(".expense-debit-item-container");
+const creditDiv = document.querySelector(".expense-credit-item-container");
+const totalAmountDiv = document.querySelector(".total-expense-amount");
+const expenseItems = [];
+let totalAmount = 0;
+let editId = null;
+class Expense {
+    static currentId = 0;
+    id = 0;
+    type = 'debit';
+    description = '';
+    amount = 0;
+    constructor(type, desc, amount) {
+        this.type = type;
+        this.description = desc;
+        this.amount = amount;
+        this.id = ++Expense.currentId;
+    }
+}
+expBtn.addEventListener('click', (e) => {
+    e.preventDefault();
+    let type = expType.value === 'credit' ? 'credit' : 'debit';
+    let desc = expDesc.value;
+    let amount = +expAmount.value;
+    if (editId != null) {
+        updateExpense(editId, type, desc, amount);
+        editId = null;
+        resetForm();
+    }
+    else {
+        const expense = new Expense(type, desc, amount);
+        expenseItems.push(expense);
+        resetForm();
+    }
+    displayExpenseItems();
+    totalAmount = calculateTotal();
+    showTotal();
+});
+function updateExpense(id, type, desc, amount) {
+    const exp = expenseItems.find(item => item.id === id);
+    if (!exp)
+        return;
+    exp.type = type;
+    exp.description = desc;
+    exp.amount = amount;
+}
+function resetForm() {
+    expType.value = '';
+    expDesc.value = '';
+    expAmount.value = '';
+    expBtn.textContent = 'Add Expense';
+}
+function displayExpenseItems() {
+    debitDiv.innerHTML = '';
+    creditDiv.innerHTML = '';
+    for (let i = 0; i < expenseItems.length; i++) {
+        let expenseItem = expenseItems[i];
+        let containerDiv = expenseItem?.type === 'credit' ? creditDiv : debitDiv;
+        let cssClass = expenseItem?.type === 'credit' ? 'credit-item' : 'debit-item';
+        let template = `
+            <div class="${cssClass}">
+                <div class="exp-desc">${expenseItem?.description}</div>
+                <div class="exp-amt">${expenseItem?.amount}</div>
+                <div class="exp-actions">
+                    <button class="delete-expense" data-id="${expenseItem?.id}">X</button>
+                    <button class="edit-expense" data-id="${expenseItem?.id}">Edit</button>
+                </div>
+            </div>
+        `;
+        containerDiv.insertAdjacentHTML("beforeend", template);
+    }
+}
+function calculateTotal() {
+    return expenseItems.reduce((total, exp) => {
+        let amount = exp.amount;
+        if (exp.type === 'debit') {
+            amount = -exp.amount;
+        }
+        total += amount;
+        return total;
+    }, 0);
+}
+function showTotal() {
+    totalAmountDiv.textContent = 'Aval. Balance : ' + totalAmount.toString();
+}
+document.body.addEventListener('click', (e) => {
+    const target = e.target;
+    if (target.classList.contains('delete-expense')) {
+        const id = Number(target.dataset.id);
+        deleteExpense(id);
+    }
+    if (target.classList.contains('edit-expense')) {
+        const id = Number(target.dataset.id);
+        loadExpenseToForm(id);
+    }
+});
+function loadExpenseToForm(id) {
+    const exp = expenseItems.find(item => item.id === id);
+    if (!exp)
+        return;
+    expType.value = exp.type;
+    expDesc.value = exp.description;
+    expAmount.value = exp.amount.toString();
+    editId = id;
+    expBtn.textContent = "Update Expense";
+}
+function deleteExpense(id) {
+    const exp = expenseItems.find(item => {
+        return item.id == id;
+    });
+    let index = expenseItems.indexOf(exp);
+    expenseItems.splice(index, 1);
+    displayExpenseItems();
+    updateBalance(exp);
+    if (editId === id) {
+        editId = null;
+        resetForm();
+    }
+}
+function updateBalance(expense) {
+    let amount = expense.amount;
+    if (expense.type === 'credit') {
+        totalAmount -= amount;
+    }
+    else {
+        totalAmount += amount;
+    }
+    showTotal();
+}
+export {};
